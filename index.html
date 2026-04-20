@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lisan Media | Professional Multi-Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Montserrat:wght@700&family=Poppins:ital,wght@0,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --purple-dark: #320b5a;
+            --purple-mid: #6c5ce7;
+            --accent-teal: #01cbc6;
+            --gold: #f1c40f;
+            --bg-soft: #fcfaff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 0; background: var(--bg-soft);
+            color: #2d3436; line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(rgba(50, 11, 90, 0.85), rgba(108, 92, 231, 0.75)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover; background-position: center;
+            height: 380px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; color: white; text-align: center;
+            padding: 0 20px; border-bottom: 6px solid var(--gold);
+        }
+
+        .mission-box {
+            max-width: 700px; background: rgba(255, 255, 255, 0.1);
+            padding: 20px; border-radius: 15px; backdrop-filter: blur(5px);
+            margin-top: 15px; border-left: 4px solid var(--gold);
+        }
+
+        .mission-box p { font-family: 'Abyssinica SIL', serif; font-size: 1.1rem; font-style: italic; margin: 0; }
+
+        h1 { font-family: 'Montserrat', sans-serif; font-size: 3rem; margin: 0; text-transform: uppercase; }
+
+        /* Tabs */
+        .tab-bar {
+            display: flex; background: white; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .tab-btn {
+            flex: 1; padding: 18px; border: none; background: none;
+            font-family: 'Montserrat', sans-serif; font-size: 0.9rem;
+            cursor: pointer; color: #777; transition: 0.3s;
+        }
+        .tab-btn.active { color: var(--purple-dark); border-bottom: 4px solid var(--purple-dark); }
+
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Social Cards */
+        .quote { font-family: 'Abyssinica SIL', serif; color: var(--purple-mid); text-align: center; display: block; margin: 25px 0 10px; font-size: 0.95rem; }
+        
+        .social-link {
+            background: white; display: flex; align-items: center;
+            padding: 18px; border-radius: 18px; margin-bottom: 12px;
+            text-decoration: none; color: inherit;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.04); border: 1px solid #eee;
+            transition: 0.3s;
+        }
+        .social-link:hover { border-color: var(--purple-mid); transform: translateY(-3px); }
+        .social-icon { width: 45px; height: 45px; margin-right: 20px; border-radius: 8px; }
+
+        /* Course Cards */
+        .course-card {
+            background: white; border-radius: 25px; overflow: hidden;
+            margin-bottom: 35px; box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+        .video-holder { position: relative; padding-bottom: 56.25%; height: 0; background: #000; }
+        .video-holder iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        .course-info { padding: 25px; }
+
+        /* Navigation Buttons */
+        .top-nav { background: #1e272e; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+        select { background: var(--purple-mid); color: white; border: none; padding: 6px 12px; border-radius: 8px; }
+
+        .rtl { direction: rtl; text-align: right; }
+        .rtl .social-icon { margin-left: 20px; margin-right: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <select id="langSwitcher" onchange="changeLanguage()">
+            <option value="am">አማርኛ</option>
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+        </select>
+        <button style="background:var(--accent-teal); border:none; color:white; padding:7px 15px; border-radius:8px; font-weight:bold; cursor:pointer;" onclick="toggleModal(true)">LOGIN</button>
+    </div>
+
+    <header>
+        <h1 id="brandName">Lisan Media</h1>
+        <div class="mission-box">
+            <p id="missionText">"እውቀትን በቴክኖሎጂ በማቀናጀት ለተሻለ ነገ እንሰራለን። ትክክለኛውን ኢስላማዊ እውቀት እና ዘመናዊ የቪዲዮ ኤዲቲንግ ጥበብን በአንድ ላይ የሚያገኙበት ብቸኛ ማዕከል።"</p>
+        </div>
+    </header>
+
+    <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab(event, 'social')" id="tab1">Social Media</button>
+        <button class="tab-btn" onclick="switchTab(event, 'courses')" id="tab2">Courses & Tech</button>
+    </div>
+
+    <div class="container">
+        <div id="social" class="page active">
+            
+            <span class="quote">"ምርጥ ትምህርታዊ ቪዲዮዎችን ለማግኘት ዩቲዩባችንን ሰብስክራይብ ያድርጉ"</span>
+            <a href="https://www.youtube.com/@Lisane-d7l" class="social-link">
+                <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" class="social-icon">
+                <div><strong style="color:#ff0000;">YouTube</strong><br><small>Lisan Media Official</small></div>
+            </a>
+
+            <span class="quote">"ወቅታዊ ትምህርቶች እና ፈጣን መልእክቶች እንዲደርሱዎት"</span>
+            <a href="https://t.me/kun_selefiy" class="social-link">
+                <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" class="social-icon">
+                <div><strong style="color:#0088cc;">Telegram</strong><br><small>የቴሌግራም ቻናላችንን ይቀላቀሉ</small></div>
+            </a>
+
+            <span class="quote">"በፌስቡክ ገጻችን ቤተሰብ ይሁኑ፤ ጠቃሚ ጽሁፎችን ያንብቡ"</span>
+            <a href="https://www.facebook.com/profile.php?id=100091278813861" class="social-link">
+                <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" class="social-icon">
+                <div><strong style="color:#1877f2;">Facebook</strong><br><small>Lisan Media Facebook Page</small></div>
+            </a>
+
+            <span class="quote">"አጫጭር የቴክኖሎጂ እና የዲን ምክሮች"</span>
+            <a href="https://tiktok.com/@lisanesalafi1" class="social-link">
+                <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" class="social-icon">
+                <div><strong style="color:#000;">TikTok</strong><br><small>በቲክቶክ ይከታተሉን</small></div>
+            </a>
+
+            <span class="quote">"ተጨማሪ ማህበራዊ ገጾቻችን (በቅርብ ቀን)"</span>
+            <a href="#" class="social-link" style="opacity: 0.6;">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" class="social-icon">
+                <div><strong>WhatsApp/Other</strong><br><small>ሊንኩ ገና አልተጨመረም</small></div>
+            </a>
+        </div>
+
+        <div id="courses" class="page">
+            <span class="quote" style="font-size: 1.2rem; font-weight: bold;">🎬 የቪዲዮ ኤዲቲንግ እና የቴክኖሎጂ ስልጠናዎች</span>
+            
+            <div class="course-card">
+                <div class="video-holder">
+                    <iframe src="https://www.youtube.com/embed/6iY5Fv4mB6c" allowfullscreen></iframe>
+                </div>
+                <div class="course-info">
+                    <h3>Professional Video Editing</h3>
+                    <p>ከዜሮ ተነስተው በሞባይልዎ ብቻ ፕሮፌሽናል ቪዲዮዎችን መስራት ይማሩ።</p>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="video-holder">
+                    <iframe src="https://www.youtube.com/embed/l_nLOf9_FmU" allowfullscreen></iframe>
+                </div>
+                <div class="course-info">
+                    <h3>Islamic Studies</h3>
+                    <p>ትክክለኛውን የሰለፎች አቂዳ እና ጠቃሚ የሸሪዓ እውቀቶች።</p>
+                </div>
+            </div>
+
+            <div class="course-card" style="border: 2px dashed #ccc;">
+                <div class="course-info" style="text-align: center; padding: 50px;">
+                    <h3 style="color: #999;">ተጨማሪ ኮርሶች በቅርብ ቀን...</h3>
+                    <p>አዳዲስ የቴክኖሎጂ እና የዲን ትምህርቶችን እያዘጋጀን ነው።</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="background: var(--purple-dark); color: white; text-align: center; padding: 40px 20px;">
+        <p style="font-family: 'Montserrat', sans-serif; font-size: 1.5rem;">LISAN MEDIA</p>
+        <p>📱 0909970083 | ✉️ abduy9810@gmail.com</p>
+        <div style="margin-top: 15px; opacity: 0.6; font-size: 0.8rem;">© 2026 | Built for Excellence</div>
+    </footer>
+
+    <script>
+        function switchTab(evt, tabName) {
+            var i, page, tablinks;
+            page = document.getElementsByClassName("page");
+            for (i = 0; i < page.length; i++) { page[i].style.display = "none"; page[i].classList.remove("active"); }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.className += " active";
+        }
+
+        const translations = {
+            am: { brand: "ሊሳን ሚዲያ", mission: '"እውቀትን በቴክኖሎጂ በማቀናጀት ለተሻለ ነገ እንሰራለን። ትክክለኛውን ኢስላማዊ እውቀት እና ዘመናዊ የቪዲዮ ኤዲቲንግ ጥበብን በአንድ ላይ የሚያገኙበት ብቸኛ ማዕከል።"', t1: "ሊንኮች", t2: "ኮርሶች" },
+            en: { brand: "Lisan Media", mission: '"Integrating knowledge with technology for a better future. The ultimate portal for authentic Islamic education and professional video editing."', t1: "Social Links", t2: "Courses & Tech" },
+            ar: { brand: "لسان ميديا", mission: '"دمج العلم مع التكنولوجيا لمستقبل أفضل. البوابة المثلى للتعليم الإسلامي الأصيل وتحرير الفيديو الاحترافي."', t1: "روابط", t2: "الدورات" }
+        };
+
+        function changeLanguage() {
+            const lang = document.getElementById('langSwitcher').value;
+            const t = translations[lang];
+            document.getElementById('brandName').innerText = t.brand;
+            document.getElementById('missionText').innerText = t.mission;
+            document.getElementById('tab1').innerText = t.t1;
+            document.getElementById('tab2').innerText = t.t2;
+
+            if(lang === 'ar') document.body.classList.add('rtl');
+            else document.body.classList.remove('rtl');
+        }
+    </script>
+</body>
+</html>
